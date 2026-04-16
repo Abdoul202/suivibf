@@ -156,7 +156,7 @@ export default function Login() {
               </button>
             </form>
 
-            <p className="text-center text-sm text-slate-400 mt-8">
+            <p className="text-center text-sm text-slate-400 mt-6">
               {isRegister ? 'Deja un compte ?' : 'Pas encore de compte ?'}{' '}
               <button
                 onClick={() => { setIsRegister(!isRegister); setError(''); }}
@@ -166,6 +166,34 @@ export default function Login() {
               </button>
             </p>
           </div>
+
+          {/* Demo accounts */}
+          {!isRegister && (
+            <div className="mt-5 bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Comptes de demonstration</p>
+              <div className="space-y-2">
+                {[
+                  { label: 'Admin', email: 'admin@suivibf.bf', password: 'admin123' },
+                  { label: 'Medecin', email: 'kone@suivibf.bf', password: 'medecin123' },
+                ].map((account) => (
+                  <button
+                    key={account.email}
+                    onClick={() => {
+                      setForm({ ...form, email: account.email, password: account.password });
+                      setError('');
+                    }}
+                    className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl border border-slate-100 hover:border-primary/30 hover:bg-primary-50/30 transition-all text-left"
+                  >
+                    <div>
+                      <span className="text-xs font-semibold text-slate-700">{account.label}</span>
+                      <span className="text-xs text-slate-400 ml-2">{account.email}</span>
+                    </div>
+                    <span className="text-[11px] text-primary font-medium">Remplir</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
