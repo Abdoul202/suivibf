@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Send, MessageSquare } from 'lucide-react';
 import api from '../lib/api';
 

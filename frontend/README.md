@@ -1,73 +1,69 @@
-# React + TypeScript + Vite
+# SuiviBF — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Dashboard web medecin et administrateur pour le suivi post-consultation.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 19** + TypeScript
+- **Vite** — build tool
+- **Tailwind CSS** — styling (theme vert emeraude `#10B981`)
+- **Recharts** — graphiques statistiques
+- **Lucide React** — icones
+- **Axios** — client HTTP
+- **React Router** — navigation SPA
 
-## React Compiler
+## Installation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
+# → http://localhost:5173
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Pages (16)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Page | Route | Description |
+|------|-------|-------------|
+| Login | `/login` | Connexion / inscription medecin |
+| Dashboard | `/` | KPIs, banniere alertes, stats |
+| Patients | `/patients` | Liste, recherche, ajout |
+| Patients a risque | `/patients-risque` | Criteres automatiques |
+| Rendez-vous | `/rendezvous` | CRUD + filtres statut |
+| Alertes | `/alertes` | 3 niveaux, actions traitement |
+| Messages | `/messages` | Chat medecin-patient |
+| Rappels | `/rappels` | Gestion medicaments |
+| Questionnaires | `/questionnaires` | Envoi + reponses |
+| Modeles suivi | `/modeles` | Templates reutilisables |
+| Notations | `/notations` | Notes moyennes |
+| Statistiques | `/statistiques` | Graphiques Recharts + export CSV |
+| QR Code | `/qrcode` | Generation liaison patient |
+| Gestion medecins | `/admin/medecins` | CRUD comptes (admin) |
+| Stats etablissement | `/admin/stats` | KPIs globaux (admin) |
+| Campagnes | `/campagnes` | Rappels groupes (admin) |
+| Etablissements | `/etablissements` | Hopitaux, cliniques, CSPS |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Design
+
+- Theme clair, couleur primaire **vert emeraude adouci** (`#10B981`)
+- Sidebar gradient fonce avec navigation role-based (medecin vs admin)
+- Cards `rounded-2xl`, ombres douces, gradients subtils
+- Inputs `rounded-xl` avec transitions focus
+- Responsive (sidebar collapse sur mobile)
+
+## Structure
+
+```
+src/
+├── components/
+│   ├── Layout.tsx      # Protected layout + Outlet
+│   ├── Sidebar.tsx     # Navigation role-based
+│   └── StatCard.tsx    # KPI card
+├── context/
+│   └── AuthContext.tsx  # JWT auth state
+├── lib/
+│   └── api.ts          # Axios + interceptors
+├── pages/              # 16 pages
+├── App.tsx             # Routes
+├── main.tsx            # Entry point
+└── index.css           # Tailwind + theme
 ```

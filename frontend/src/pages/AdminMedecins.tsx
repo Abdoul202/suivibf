@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Plus, UserCog, X, ToggleLeft, ToggleRight } from 'lucide-react';
+import { Plus, X, ToggleLeft, ToggleRight } from 'lucide-react';
 import api from '../lib/api';
 
 interface MedecinData {
